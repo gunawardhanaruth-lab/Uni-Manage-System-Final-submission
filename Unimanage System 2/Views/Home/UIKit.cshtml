@@ -1,0 +1,126 @@
+﻿@{
+    ViewBag.Title = "UI Component Kit";
+}
+
+<div class="row" style="margin-bottom: 30px;">
+    <div class="col-md-12">
+        <h2 style="color: #2c3e50; font-weight: 700; margin-top: 0;">UI Component Kit</h2>
+        <p class="text-muted"><strong>ATTENTION TEAM:</strong> Please copy and paste these exact HTML structures when building your pages to maintain system design standards.</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+
+        <div style="background: #fff; border-radius: 10px; padding: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid #eaeaea; margin-bottom: 30px;">
+            <h4 style="color: #34495e; font-weight: 600; margin-top: 0; margin-bottom: 20px; border-bottom: 1px solid #eaeaea; padding-bottom: 10px;">
+                <i class="fas fa-edit text-primary" style="margin-right: 8px; color: #3498db;"></i> Standard Form Layout
+            </h4>
+
+            <form>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label style="font-weight: 600; color: #475569; font-size: 13px; margin-bottom: 5px; display: block;">Course Name</label>
+                    <input type="text" class="form-control" placeholder="e.g., Intro to Computer Science" style="border-radius: 6px; border: 1px solid #cbd5e1; padding: 10px 15px; box-shadow: none;">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label style="font-weight: 600; color: #475569; font-size: 13px; margin-bottom: 5px; display: block;">Department</label>
+                    <select class="form-control" style="border-radius: 6px; border: 1px solid #cbd5e1; padding: 10px 15px; height: auto; box-shadow: none;">
+                        <option>Computing</option>
+                        <option>Engineering</option>
+                        <option>Business</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label style="font-weight: 600; color: #475569; font-size: 13px; margin-bottom: 5px; display: block;">Description</label>
+                    <textarea class="form-control" rows="3" placeholder="Enter details here..." style="border-radius: 6px; border: 1px solid #cbd5e1; padding: 10px 15px; box-shadow: none;"></textarea>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button type="button" class="btn btn-primary" style="background-color: #3498db; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 600;">Save Record</button>
+                    <button type="button" class="btn btn-default" style="background-color: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 10px 20px; border-radius: 6px; font-weight: 600;">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <div style="background: #fff; border-radius: 10px; padding: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid #eaeaea; margin-bottom: 30px;">
+            <h4 style="color: #34495e; font-weight: 600; margin-top: 0; margin-bottom: 20px; border-bottom: 1px solid #eaeaea; padding-bottom: 10px;">
+                <i class="fas fa-mouse-pointer" style="margin-right: 8px; color: #9b59b6;"></i> Action Buttons
+            </h4>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                <button class="btn btn-sm" style="background-color: #34db8a; color: white; border-radius: 6px; font-weight: 600;"><i class="fas fa-plus"></i> Create New</button>
+                <button class="btn btn-sm" style="background-color: #f39c12; color: white; border-radius: 6px; font-weight: 600;"><i class="fas fa-pen"></i> Edit</button>
+                <button class="btn btn-sm" style="background-color: #e74c3c; color: white; border-radius: 6px; font-weight: 600;"><i class="fas fa-trash"></i> Delete</button>
+                <button class="btn btn-sm" style="background-color: #34495e; color: white; border-radius: 6px; font-weight: 600;"><i class="fas fa-download"></i> Export</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div style="background: #fff; border-radius: 10px; padding: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid #eaeaea; margin-bottom: 30px;">
+            <h4 style="color: #34495e; font-weight: 600; margin-top: 0; margin-bottom: 20px; border-bottom: 1px solid #eaeaea; padding-bottom: 10px;">
+                <i class="fas fa-table" style="margin-right: 8px; color: #2ecc71;"></i> Standard Data Table
+            </h4>
+
+            <table class="table table-hover" style="margin-bottom: 0;">
+                <thead style="background-color: #f8f9fa;">
+                    <tr style="color: #7f8c8d; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;">
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Status</th>
+                        <th style="text-align: right;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="vertical-align: middle; color: #64748b; font-size: 14px;">#101</td>
+                        <td style="vertical-align: middle; font-weight: 600; color: #2c3e50;">John Doe</td>
+                        <td style="vertical-align: middle;"><span style="background-color: #2ecc71; padding: 4px 8px; border-radius: 4px; color: white; font-size: 11px; font-weight: 600;">Active</span></td>
+                        <td style="vertical-align: middle; text-align: right;">
+                            <a href="#" style="color: #3498db; margin-right: 10px;" title="Edit"><i class="fas fa-edit"></i></a>
+                            <a href="#" style="color: #e74c3c;" title="Delete"><i class="fas fa-trash"></i></a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="vertical-align: middle; color: #64748b; font-size: 14px;">#102</td>
+                        <td style="vertical-align: middle; font-weight: 600; color: #2c3e50;">Jane Smith</td>
+                        <td style="vertical-align: middle;"><span style="background-color: #f39c12; padding: 4px 8px; border-radius: 4px; color: white; font-size: 11px; font-weight: 600;">Pending</span></td>
+                        <td style="vertical-align: middle; text-align: right;">
+                            <a href="#" style="color: #3498db; margin-right: 10px;" title="Edit"><i class="fas fa-edit"></i></a>
+                            <a href="#" style="color: #e74c3c;" title="Delete"><i class="fas fa-trash"></i></a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="background: #fff; border-radius: 10px; padding: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid #eaeaea;">
+            <h4 style="color: #34495e; font-weight: 600; margin-top: 0; margin-bottom: 20px; border-bottom: 1px solid #eaeaea; padding-bottom: 10px;">
+                <i class="fas fa-tags" style="margin-right: 8px; color: #e67e22;"></i> Status Badges
+            </h4>
+
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                <div>
+                    <span style="background-color: #2ecc71; padding: 4px 8px; border-radius: 4px; color: white; font-size: 11px; font-weight: 600; margin-right: 10px;">Success / Active</span>
+                    <span style="font-size: 13px; color: #64748b;">Use for completed tasks, active users, or approved enrollments.</span>
+                </div>
+                <div>
+                    <span style="background-color: #f39c12; padding: 4px 8px; border-radius: 4px; color: white; font-size: 11px; font-weight: 600; margin-right: 10px;">Warning / Pending</span>
+                    <span style="font-size: 13px; color: #64748b;">Use for items awaiting approval or approaching deadlines.</span>
+                </div>
+                <div>
+                    <span style="background-color: #e74c3c; padding: 4px 8px; border-radius: 4px; color: white; font-size: 11px; font-weight: 600; margin-right: 10px;">Danger / Error</span>
+                    <span style="font-size: 13px; color: #64748b;">Use for locked accounts, failed grades, or deleted items.</span>
+                </div>
+                <div>
+                    <span style="background-color: #3498db; padding: 4px 8px; border-radius: 4px; color: white; font-size: 11px; font-weight: 600; margin-right: 10px;">Info / New</span>
+                    <span style="font-size: 13px; color: #64748b;">Use for highlighting new courses or general information.</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,387 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - UniManage</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            padding-top: 60px;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+
+        /* Top Bar */
+        .custom-topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background-color: #ffffff;
+            z-index: 1030;
+            display: flex;
+            align-items: center;
+            padding: 0 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+            .custom-topbar .brand {
+                color: #2c3e50;
+                font-size: 22px;
+                font-weight: 700;
+                text-decoration: none;
+                letter-spacing: -0.5px;
+            }
+
+                .custom-topbar .brand span {
+                    color: #3498db;
+                }
+
+            .custom-topbar .nav-right {
+                margin-left: auto;
+                display: flex;
+                gap: 25px;
+                align-items: center;
+            }
+
+        /* Sidebar */
+        .custom-sidebar {
+            position: fixed;
+            top: 60px;
+            bottom: 0;
+            left: 0;
+            width: 260px;
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            padding: 25px 20px;
+            z-index: 1000;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.03);
+            overflow-y: auto;
+        }
+
+            .custom-sidebar .sidebar-heading {
+                color: #64748b;
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
+                margin-top: 25px;
+                margin-bottom: 12px;
+                letter-spacing: 1.5px;
+                padding-left: 15px;
+            }
+
+            .custom-sidebar a {
+                display: flex;
+                align-items: center;
+                padding: 12px 15px;
+                color: #cbd5e1;
+                text-decoration: none;
+                font-weight: 500;
+                border-radius: 8px;
+                margin-bottom: 4px;
+                transition: all 0.3s ease;
+            }
+
+                .custom-sidebar a i {
+                    margin-right: 12px;
+                    font-size: 16px;
+                    width: 20px;
+                    text-align: center;
+                    opacity: 0.7;
+                }
+
+                .custom-sidebar a.active {
+                    background-color: rgba(52, 152, 219, 0.15);
+                    color: #3498db;
+                    border-left: 4px solid #3498db;
+                    border-radius: 0 8px 8px 0;
+                    transform: translateX(4px);
+                    font-weight: 700;
+                }
+
+                    .custom-sidebar a.active i {
+                        opacity: 1;
+                        color: #3498db;
+                    }
+
+        /* Main Workspace */
+        .custom-main {
+            margin-left: 260px;
+            padding: 40px;
+        }
+
+        .body-content {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            min-height: 500px;
+        }
+
+        /* Profile Dropdown Logic */
+        .profile-dropdown-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .profile-toggle {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            color: #7f8c8d;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+            .profile-toggle:hover {
+                color: #3498db;
+            }
+
+        .profile-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 140%;
+            width: 230px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid #eaeaea;
+            z-index: 1050;
+            overflow: hidden;
+            animation: dropDownAnim 0.2s ease forwards;
+        }
+
+            .profile-menu.show {
+                display: block;
+            }
+
+        .profile-header {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+            .profile-header strong {
+                display: block;
+                color: #2c3e50;
+                font-size: 14px;
+            }
+
+            .profile-header span {
+                display: block;
+                color: #95a5a6;
+                font-size: 12px;
+            }
+
+        .profile-menu a {
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+            color: #475569;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+            .profile-menu a:hover {
+                background: #f1f5f9;
+                color: #3498db;
+            }
+
+            .profile-menu a.logout-btn:hover {
+                background: #fef2f2;
+                color: #e74c3c;
+            }
+
+        /* Toasts */
+        .custom-toast {
+            position: fixed;
+            top: 80px;
+            right: 30px;
+            padding: 16px 24px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideInRight 0.4s forwards, fadeOut 0.4s ease 3s forwards;
+        }
+
+        .toast-success {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+        }
+
+        .toast-error {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        @@keyframes dropDownAnim {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @@keyframes slideInRight {
+            0% {
+                transform: translateX(120%);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @@keyframes fadeOut {
+            0% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="custom-topbar">
+        <a href="/" class="brand">Uni<span>Manage</span></a>
+
+        <div class="nav-right">
+            <a href="#" title="Notifications" style="color: #7f8c8d;"><i class="far fa-bell"></i></a>
+
+            <div class="profile-dropdown-container">
+                <a href="javascript:void(0)" class="profile-toggle" onclick="toggleDropdown()">
+                    <i class="far fa-user-circle" style="font-size: 18px;"></i>
+                    <span style="margin: 0 8px;">Profile</span>
+                    <i class="fas fa-chevron-down" style="font-size: 12px; opacity: 0.7;"></i>
+                </a>
+
+                <div class="profile-menu" id="profileMenu">
+                    <div class="profile-header">
+                        <strong>System Admin</strong>
+                        <span>admin@unimanage.edu</span>
+                    </div>
+                    <div style="padding: 5px 0;">
+                        <a href="#"><i class="fas fa-user-cog"></i> Account Settings</a>
+                        <a href="#"><i class="far fa-life-ring"></i> Help & Support</a>
+                    </div>
+                    <div style="border-top: 1px solid #eaeaea; padding: 5px 0;">
+                        <a href="/Account/Login" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Log Out</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="custom-sidebar">
+        <div class="sidebar-heading">General</div>
+        <a href="/Messages"><i class="far fa-comments"></i> Messages</a>
+
+        @if (User.IsInRole("Student"))
+        {
+            <div class="sidebar-heading">My Academics</div>
+            <a href="/Student/MyCourses"><i class="fas fa-book-reader"></i> Enrolled Courses</a>
+            <a href="/Student/Assignments"><i class="fas fa-calendar-alt"></i> Deadlines</a>
+            <a href="/Student/Grades"><i class="fas fa-award"></i> My Grades</a>
+        }
+
+        @if (User.IsInRole("Lecturer"))
+        {
+            <div class="sidebar-heading">Teaching Operations</div>
+            <a href="/Lecturer/MyClasses"><i class="fas fa-chalkboard-teacher"></i> Teaching</a>
+            <a href="/Lecturer/Submissions"><i class="fas fa-inbox"></i> Submissions</a>
+            <div class="sidebar-heading">Analytics</div>
+            <a href="/Reports/StudentPerformance"><i class="fas fa-graduation-cap"></i> Performance</a>
+        }
+
+        @if (User.IsInRole("Administrator"))
+        {
+            <div class="sidebar-heading">System Management</div>
+            <a href="/Courses/Overview"><i class="fas fa-sitemap"></i> Course Overview</a>
+            <div class="sidebar-heading">System Analytics</div>
+            <a href="/Reports/CoursePopularity"><i class="fas fa-chart-bar"></i> Enrollment Statistics</a>
+            <a href="/Reports/WorkloadAnalysis"><i class="fas fa-server"></i> System Usage</a>
+        }
+
+        <div class="sidebar-heading" style="color: #94a3b8; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+            <i class="fas fa-tools"></i> Team Resources
+        </div>
+        <a href="/Home/UIKit" style="color: #3498db; font-size: 13px;">
+            <i class="fas fa-swatches"></i> UI Component Kit
+        </a>
+
+        @if (!Request.IsAuthenticated)
+        {
+            <div class="sidebar-heading" style="color: #e74c3c; margin-top: 30px;">Dev Bypass Links</div>
+            <a href="/Reports/CoursePopularity" style="color: #e74c3c;"><i class="fas fa-chart-line"></i> View Reports</a>
+            <a href="/Messages" style="color: #e74c3c;"><i class="far fa-comments"></i> View Messages</a>
+        }
+    </div>
+
+    <div class="custom-main">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="custom-toast toast-success">
+                <i class="fas fa-check-circle" style="font-size: 18px;"></i> @TempData["SuccessMessage"]
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="custom-toast toast-error">
+                <i class="fas fa-exclamation-triangle" style="font-size: 18px;"></i> @TempData["ErrorMessage"]
+            </div>
+        }
+
+        <div class="body-content">
+            @RenderBody()
+        </div>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+
+    <script>
+        function toggleDropdown() {
+            document.getElementById("profileMenu").classList.toggle("show");
+        }
+
+        window.onclick = function (event) {
+            if (!event.target.closest('.profile-dropdown-container')) {
+                var dropdowns = document.getElementsByClassName("profile-menu");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    if (dropdowns[i].classList.contains('show')) dropdowns[i].classList.remove('show');
+                }
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            var currentPath = window.location.pathname.toLowerCase();
+            document.querySelectorAll('.custom-sidebar a').forEach(function (link) {
+                var href = link.getAttribute('href').toLowerCase();
+                if (currentPath === href || currentPath.startsWith(href + '/')) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

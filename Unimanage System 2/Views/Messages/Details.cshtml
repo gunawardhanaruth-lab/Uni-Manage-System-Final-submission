@@ -1,0 +1,138 @@
+﻿@model Unimanage_System_2.Models.Message
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Message</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Course.CourseCode)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Course.CourseCode)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Message2.Subject)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Message2.Subject)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.User.FullName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.User.FullName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.User1.FullName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.User1.FullName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Subject)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Subject)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.MessageBody)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.MessageBody)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.SentDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SentDate)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.IsRead)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.IsRead)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ReadAt)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ReadAt)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.IsDeletedBySender)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.IsDeletedBySender)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.IsDeletedByReceiver)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.IsDeletedByReceiver)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Priority)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Priority)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.HasAttachment)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.HasAttachment)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.AttachmentPath)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.AttachmentPath)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CreatedAt)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CreatedAt)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.MessageID }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>
