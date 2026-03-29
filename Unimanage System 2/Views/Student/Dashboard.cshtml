@@ -1,0 +1,40 @@
+@using Unimanage_System_2.Models
+@model Unimanage_System_2.Models.Student
+@{
+    ViewBag.Title = "Student Dashboard";
+}
+
+<div class="container-fluid" style="padding-top: 20px;">
+    <h2>Student Dashboard</h2>
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+            <div class="panel panel-info">
+                <div class="panel-heading">Profile Info</div>
+                <div class="panel-body">
+                    <p><strong>Name:</strong> @Model.User.FullName</p>
+                    <p><strong>Registration No:</strong> @Model.RegistrationNo</p>
+                    <p><strong>Enrolled Courses:</strong> @ViewBag.EnrolledCount</p>
+                    <p><strong>GPA:</strong> @ViewBag.CurrentGPA</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="panel panel-success">
+                <div class="panel-heading">Quick Actions</div>
+                <div class="panel-body">
+                    <a href="@Url.Action("Enroll", "Student")" class="btn btn-primary btn-block">Enroll in Courses</a>
+                    <a href="@Url.Action("Assignments", "Student")" class="btn btn-info btn-block" style="margin-top: 10px;">View Assignments</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="panel panel-warning">
+                <div class="panel-heading">Upcoming Deadlines</div>
+                <div class="panel-body">
+                    <p>You have @ViewBag.UpcomingAssignmentsCount assignments due soon.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

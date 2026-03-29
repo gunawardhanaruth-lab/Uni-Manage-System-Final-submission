@@ -1,0 +1,45 @@
+@using Unimanage_System_2.Models
+@model IEnumerable<Unimanage_System_2.Models.Course>
+@{
+    ViewBag.Title = "Manage Courses";
+}
+
+<div class="row" style="margin-top: 20px;">
+    <div class="col-md-12">
+        <h2 style="font-family: 'Inter', sans-serif;">Manage Courses
+            <a href="@Url.Action("CreateCourse", "Admin")" class="btn btn-success pull-right">Add New Course</a>
+        </h2>
+        <hr />
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Name</th>
+                    <th>Credits</th>
+                    <th>Assigned Lecturer</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.CourseCode</td>
+                        <td>@item.CourseName</td>
+                        <td>@item.Credits</td>
+                        <td>@(item.Lecturer != null ? item.Lecturer.User.FullName : "Not Assigned")</td>
+                        <td>
+                            <a href="@Url.Action("EditCourse", new { id = item.CourseID })" class="btn btn-primary btn-sm" style="margin-right: 5px; display: inline-block;">Edit</a>
+                            
+                            @using (Html.BeginForm("DeleteCourse", "Admin", new { id = item.CourseID }, FormMethod.Post, new { style = "display:inline;" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to deactivate this course?');">Delete</button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

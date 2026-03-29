@@ -1,0 +1,46 @@
+@using Unimanage_System_2.Models
+@model Unimanage_System_2.Models.Submission
+@{
+    ViewBag.Title = "Submit Assignment";
+}
+
+<div class="row" style="margin-top: 20px;">
+    <div class="col-md-8 col-md-offset-2">
+        <div class="panel panel-info">
+            <div class="panel-heading">Assignment Submission</div>
+            <div class="panel-body">
+                <h4 style="margin-top: 0; color: #34495e;">@ViewBag.AssignmentTitle</h4>
+                <p class="text-muted"><strong>Deadline:</strong> @ViewBag.Deadline.ToString("dd MMM yyyy, hh:mm tt")</p>
+                <hr />
+
+                @using (Html.BeginForm("SubmitAssignment", "Student", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.AssignmentID)
+
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                    <div class="form-group mb-3">
+                        <label>Upload File (PDF, DOCX, ZIP)</label>
+                        <input type="file" name="uploadedFile" class="form-control" accept=".pdf,.doc,.docx,.zip,.rar" required />
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label>Additional Notes / Comments for Lecturer</label>
+                        @Html.TextAreaFor(m => m.Notes, new { @class = "form-control", rows = 3, placeholder = "Optional comments about your submission..." })
+                    </div>
+
+                    <button type="submit" class="btn btn-info btn-block" style="margin-top: 20px;">Submit Assignment</button>
+                    <a href="@Url.Action("Assignments", "Student")" class="btn btn-default btn-block">Cancel</a>
+                    
+                    if (DateTime.Now > (DateTime)ViewBag.Deadline)
+                    {
+                        <div class="alert alert-warning mt-3" style="margin-top: 15px;">
+                            <i class="fas fa-exclamation-triangle"></i> <strong>Warning!</strong> The deadline has passed. This assignment will be marked as late and may face penalties.
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,53 @@
+@using Unimanage_System_2.Models
+@model Unimanage_System_2.Models.Grade
+@{
+    ViewBag.Title = "Grade Submission";
+}
+
+<div class="row" style="margin-top: 20px;">
+    <div class="col-md-8 col-md-offset-2">
+        <div class="panel panel-primary">
+            <div class="panel-heading">Evaluate Assignment Submission</div>
+            <div class="panel-body">
+                <h4 style="margin-top: 0; color: #2c3e50;">@ViewBag.AssignmentTitle</h4>
+                <p class="text-muted"><strong>Student:</strong> @ViewBag.StudentName</p>
+                <hr />
+
+                @if(!string.IsNullOrEmpty(ViewBag.FilePath))
+                {
+                    <p>
+                        <i class="fas fa-file-download text-primary"></i>
+                        <a href="@ViewBag.FilePath" target="_blank" style="font-weight:bold;">Download Student Submission File</a>
+                    </p>
+                }
+                else
+                {
+                    <p class="text-danger"><i class="fas fa-times-circle"></i> No file attached. (Text Entry Only)</p>
+                }
+
+                <br />
+
+                @using (Html.BeginForm("GradeSubmission", "Lecturer", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.SubmissionID)
+
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                    <div class="form-group mb-3">
+                        <label>Marks Awarded (Out of @ViewBag.MaxMarks)</label>
+                        @Html.TextBoxFor(m => m.MarksAwarded, new { @class = "form-control", type = "number", step = "0.01", min = "0", max = ViewBag.MaxMarks, required = "required" })
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label>Lecturer Feedback / Remarks</label>
+                        @Html.TextAreaFor(m => m.Feedback, new { @class = "form-control", rows = 4, placeholder = "Explain your evaluation, point deductions, or constructive feedback..." })
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" style="margin-top: 20px;">Record Final Grade</button>
+                    <a href="@Url.Action("Submissions", "Lecturer")" class="btn btn-default btn-block">Cancel Evaluation</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

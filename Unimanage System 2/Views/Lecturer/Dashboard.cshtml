@@ -1,0 +1,29 @@
+@using Unimanage_System_2.Models
+@model Unimanage_System_2.Models.Lecturer
+@{
+    ViewBag.Title = "Lecturer Dashboard";
+}
+
+<div class="row" style="margin-top: 20px;">
+    <div class="col-md-4">
+        <div class="panel panel-info">
+            <div class="panel-heading">Profile Info</div>
+            <div class="panel-body">
+                <p><strong>Name:</strong> @Model.User.FullName</p>
+                <p><strong>Employee No:</strong> @Model.EmployeeNo</p>
+                <p><strong>Courses Teaching:</strong> @ViewBag.CourseCount</p>
+                <p><strong>Total Assignments Given:</strong> @ViewBag.AssignmentCount</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="panel panel-success">
+            <div class="panel-heading">Quick Actions</div>
+            <div class="panel-body text-center">
+                <a href="@Url.Action("StudentPerformance", "Reports")" class="btn btn-info btn-lg" style="margin: 10px;">Student Performance</a>
+                <a href="@Url.Action("CoursePopularity", "Reports")" class="btn btn-primary btn-lg" style="margin: 10px;">Course Popularity</a>
+                <a href="@Url.Action("WorkloadAnalysis", "Reports")" class="btn btn-success btn-lg" style="margin: 10px;">Workload Analysis</a>
+            </div>
+        </div>
+    </div>
+</div>

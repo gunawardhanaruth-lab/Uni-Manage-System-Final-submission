@@ -1,0 +1,73 @@
+@{
+    ViewBag.Title = "Admin Dashboard";
+}
+
+<h2 class="mb-4">System Overview</h2>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary shadow-sm" style="border-radius: 10px;">
+            <div class="card-body text-center">
+                <h5>Total Students</h5>
+                <h2 class="display-5 fw-bold">@ViewBag.TotalStudents</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success shadow-sm" style="border-radius: 10px;">
+            <div class="card-body text-center">
+                <h5>Total Lecturers</h5>
+                <h2 class="display-5 fw-bold">@ViewBag.TotalLecturers</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-warning shadow-sm" style="border-radius: 10px;">
+            <div class="card-body text-center">
+                <h5>Active Courses</h5>
+                <h2 class="display-5 fw-bold">@ViewBag.TotalCourses</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card shadow-sm" style="border-radius: 10px;">
+            <div class="card-header bg-white fw-bold">System Reports & Analytics</div>
+            <div class="card-body">
+                <a href="@Url.Action("CoursePopularity", "Reports")" class="btn btn-outline-primary me-2">
+                    <i class="fas fa-chart-pie"></i> Course Popularity
+                </a>
+                <a href="@Url.Action("WorkloadAnalysis", "Reports")" class="btn btn-outline-success me-2">
+                    <i class="fas fa-tasks"></i> Lecturer Workload
+                </a>
+                <a href="@Url.Action("StudentPerformance", "Reports")" class="btn btn-outline-info">
+                    <i class="fas fa-chart-line"></i> Student Performance
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm" style="border-radius: 10px;">
+    <div class="card-header bg-white fw-bold">Recently Registered Users</div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr><th>ID</th><th>Full Name</th><th>Email</th><th>Role</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var user in ViewBag.RecentUsers)
+                {
+                    <tr>
+                        <td>#@user.UserID</td>
+                        <td>@user.FullName</td>
+                        <td>@user.Email</td>
+                        <td><span class="badge bg-secondary">@(user.Role != null ? user.Role.RoleName : "Unknown")</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

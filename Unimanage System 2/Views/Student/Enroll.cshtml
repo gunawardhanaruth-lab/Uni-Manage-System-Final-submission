@@ -1,0 +1,61 @@
+@using Unimanage_System_2.Models
+@model IEnumerable<Unimanage_System_2.Models.Course>
+@{
+    ViewBag.Title = "Enroll in Courses";
+}
+
+<div class="row" style="margin-top: 20px;">
+    <div class="col-md-12">
+        <h2 style="font-family: 'Inter', sans-serif;">Available Courses</h2>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success mt-3" style="font-weight: 500;">
+                <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger mt-3" style="font-weight: 500;">
+                <i class="fas fa-exclamation-triangle"></i> @TempData["ErrorMessage"]
+            </div>
+        }
+
+        <hr />
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Name</th>
+                    <th>Credits</th>
+                    <th>Remaining Seats</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.CourseCode</td>
+                        <td>@item.CourseName</td>
+                        <td>@item.Credits</td>
+                        <td>@(item.EnrollmentLimit - item.CurrentEnrollCount)</td>
+                        <td>
+                            @if ((item.EnrollmentLimit - item.CurrentEnrollCount) > 0)
+                            {
+                                using (Html.BeginForm("Enroll", "Student", new { courseId = item.CourseID }, FormMethod.Post))
+                                {
+                                    <button type="submit" class="btn btn-success btn-sm">Enroll Now</button>
+                                }
+                            }
+                            else
+                            {
+                                <span class="label label-danger">Full</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
